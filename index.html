@@ -379,9 +379,48 @@
   }
   .next-section-btn:hover { background: #1b5e20; transform: translateY(-2px); }
 
+  /* Intro card */
+  .intro-card {
+    background: white;
+    border: 1.5px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.6rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  .intro-item {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+  }
+  .intro-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .intro-item strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--water-dark);
+    margin-bottom: 0.2rem;
+  }
+  .intro-item p {
+    font-size: 0.83rem;
+    color: #555;
+    line-height: 1.5;
+    margin: 0;
+  }
+
   @media (max-width: 580px) {
     h1 { font-size: 1.9rem; }
     .step { padding: 1.2rem 1rem; }
+    .intro-grid { grid-template-columns: 1fr; gap: 1rem; }
   }
 </style>
 </head>
@@ -397,6 +436,32 @@
     <h1>Where Does Upthrust Come From?</h1>
     <p class="subtitle">A guided derivation — answer each question to unlock the next step</p>
   </header>
+
+  <div class="intro-card">
+    <div class="intro-grid">
+      <div class="intro-item">
+        <div class="intro-icon">📖</div>
+        <div>
+          <strong>Read each step</strong>
+          <p>Work through the derivation one stage at a time, building up from what you already know.</p>
+        </div>
+      </div>
+      <div class="intro-item">
+        <div class="intro-icon">❓</div>
+        <div>
+          <strong>Answer to unlock</strong>
+          <p>Each step ends with a question. Select the correct answer to unlock the next stage — you can try again if you're wrong.</p>
+        </div>
+      </div>
+      <div class="intro-item">
+        <div class="intro-icon">🔬</div>
+        <div>
+          <strong>Practice questions</strong>
+          <p>Once you've completed all four steps, a set of practice questions will unlock at the bottom of the page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="given-box">
     <strong>Formulas you already know:</strong><br>
@@ -657,12 +722,370 @@
     <p style="margin-top:0.8rem; font-size:0.93rem; color:#444; max-width:520px; margin-left:auto; margin-right:auto;">
       The upthrust arises because the bottom face is always deeper than the top face — so the fluid pushes up harder than it pushes down. The deeper you go, the greater the pressure, but the <em>difference</em> only depends on how tall the submerged portion is.
     </p>
-    <button class="next-section-btn" onclick="alert('Practice questions coming soon! Your teacher will provide the next sheet.')">
+    <button class="next-section-btn" onclick="showPractice()">
       Continue to Practice Questions →
     </button>
   </div>
 
+  <!-- ═══════════════════════ PRACTICE SECTION ═══════════════════════ -->
+  <div id="practice-section" style="display:none;">
+
+    <div class="practice-header">
+      <div class="practice-header-icon">🔬</div>
+      <h2 class="practice-title">Practice Questions</h2>
+      <p class="practice-subtitle">Apply what you've derived. Work each question out before revealing the answer.</p>
+    </div>
+
+    <div class="pq-reference">
+      <strong>Formula to use:</strong>
+      <span class="formula">U = ρ<sub>fluid</sub> · g · V<sub>submerged</sub></span>
+      &nbsp;&nbsp;and&nbsp;&nbsp;
+      <span class="formula">P = F / A</span>
+      &nbsp;&nbsp;and&nbsp;&nbsp;
+      <span class="formula">ΔP = ρ · g · Δh</span>
+      <br><span style="font-size:0.85rem; color:#666; margin-top:0.3rem; display:block;">Take g = 10 N/kg throughout. Water density = 1000 kg/m³.</span>
+    </div>
+
+    <!-- ── Q1 ── -->
+    <div class="pq-card" id="pq1">
+      <div class="pq-num">Question 1</div>
+      <div class="pq-tag pq-tag-num">Numerical</div>
+      <p class="pq-text">A solid cube of side <strong>0.2 m</strong> is fully submerged in water. Calculate the upthrust acting on it.</p>
+      <button class="reveal-btn" onclick="revealAnswer('pq1')">Show worked answer ▾</button>
+      <div class="pq-answer" id="pq1-answer">
+        <div class="answer-steps">
+          <div class="ans-step">
+            <span class="ans-label">Step 1 — Find the submerged volume</span>
+            <div class="ans-math">V = 0.2 × 0.2 × 0.2 = <strong>0.008 m³</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 2 — Apply the upthrust formula</span>
+            <div class="ans-math">U = ρ · g · V = 1000 × 10 × 0.008</div>
+          </div>
+          <div class="ans-step ans-final">
+            <span class="ans-label">Answer</span>
+            <div class="ans-math"><strong>U = 80 N</strong></div>
+          </div>
+        </div>
+        <p class="ans-note">Notice: this is the same as the weight of 8 kg of water — exactly the water that was displaced by the cube.</p>
+      </div>
+    </div>
+
+    <!-- ── Q2 ── -->
+    <div class="pq-card" id="pq2">
+      <div class="pq-num">Question 2</div>
+      <div class="pq-tag pq-tag-num">Numerical</div>
+      <p class="pq-text">A rectangular block is <strong>0.5 m × 0.4 m × 0.3 m</strong> and is half-submerged in water (the 0.3 m dimension is vertical). Calculate the upthrust.</p>
+      <button class="reveal-btn" onclick="revealAnswer('pq2')">Show worked answer ▾</button>
+      <div class="pq-answer" id="pq2-answer">
+        <div class="answer-steps">
+          <div class="ans-step">
+            <span class="ans-label">Step 1 — Find the submerged volume only</span>
+            <div class="ans-math">Half of 0.3 m is submerged → submerged height = 0.15 m<br>
+            V<sub>sub</sub> = 0.5 × 0.4 × 0.15 = <strong>0.03 m³</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 2 — Apply the upthrust formula</span>
+            <div class="ans-math">U = 1000 × 10 × 0.03</div>
+          </div>
+          <div class="ans-step ans-final">
+            <span class="ans-label">Answer</span>
+            <div class="ans-math"><strong>U = 300 N</strong></div>
+          </div>
+        </div>
+        <p class="ans-note">Only the submerged portion displaces fluid — so only that volume goes into the formula.</p>
+      </div>
+    </div>
+
+    <!-- ── Q3 ── -->
+    <div class="pq-card" id="pq3">
+      <div class="pq-num">Question 3</div>
+      <div class="pq-tag pq-tag-conc">Conceptual</div>
+      <p class="pq-text">An object is fully submerged in oil (density <strong>800 kg/m³</strong>) and experiences an upthrust of <strong>40 N</strong>. What would the upthrust be if the same object were fully submerged in water instead?</p>
+      <button class="reveal-btn" onclick="revealAnswer('pq3')">Show worked answer ▾</button>
+      <div class="pq-answer" id="pq3-answer">
+        <div class="answer-steps">
+          <div class="ans-step">
+            <span class="ans-label">Step 1 — Find the volume of the object from the oil case</span>
+            <div class="ans-math">U = ρ · g · V &nbsp;→&nbsp; V = U / (ρ · g)<br>
+            V = 40 / (800 × 10) = <strong>0.005 m³</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 2 — Use that volume in water</span>
+            <div class="ans-math">U<sub>water</sub> = 1000 × 10 × 0.005</div>
+          </div>
+          <div class="ans-step ans-final">
+            <span class="ans-label">Answer</span>
+            <div class="ans-math"><strong>U = 50 N</strong></div>
+          </div>
+        </div>
+        <p class="ans-note">Upthrust scales directly with fluid density. Since water is 1000/800 = 1.25× denser than oil, the upthrust is 1.25 × 40 = 50 N. Same object, same volume — different fluid means different upthrust.</p>
+      </div>
+    </div>
+
+    <!-- ── Q4 ── -->
+    <div class="pq-card" id="pq4">
+      <div class="pq-num">Question 4</div>
+      <div class="pq-tag pq-tag-float">Floatation</div>
+      <p class="pq-text">A wooden block has a volume of <strong>0.02 m³</strong> and a mass of <strong>12 kg</strong>. It is placed in water. Show whether it floats or sinks, and if it floats, find what fraction of it is submerged.</p>
+      <button class="reveal-btn" onclick="revealAnswer('pq4')">Show worked answer ▾</button>
+      <div class="pq-answer" id="pq4-answer">
+        <div class="answer-steps">
+          <div class="ans-step">
+            <span class="ans-label">Step 1 — Find the weight of the block</span>
+            <div class="ans-math">W = mg = 12 × 10 = <strong>120 N</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 2 — Find max possible upthrust (if fully submerged)</span>
+            <div class="ans-math">U<sub>max</sub> = ρ · g · V = 1000 × 10 × 0.02 = <strong>200 N</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 3 — Compare</span>
+            <div class="ans-math">U<sub>max</sub> = 200 N &gt; W = 120 N &nbsp;→&nbsp; <strong>the block floats</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 4 — Find the submerged fraction at equilibrium</span>
+            <div class="ans-math">At equilibrium: U = W<br>
+            ρ · g · V<sub>sub</sub> = 120<br>
+            V<sub>sub</sub> = 120 / (1000 × 10) = 0.012 m³<br>
+            Fraction = 0.012 / 0.02 = <strong>0.6 (60%)</strong></div>
+          </div>
+          <div class="ans-step ans-final">
+            <span class="ans-label">Answer</span>
+            <div class="ans-math"><strong>The block floats with 60% of its volume submerged.</strong></div>
+          </div>
+        </div>
+        <p class="ans-note">A floating object is always in equilibrium: upthrust = weight. You can find the submerged fraction without knowing the shape — it equals ρ<sub>object</sub> / ρ<sub>fluid</sub> = 600/1000 = 0.6.</p>
+      </div>
+    </div>
+
+    <!-- ── Q5 ── -->
+    <div class="pq-card" id="pq5">
+      <div class="pq-num">Question 5</div>
+      <div class="pq-tag pq-tag-float">Floatation</div>
+      <p class="pq-text">A steel anchor has a volume of <strong>0.004 m³</strong> and a mass of <strong>31.2 kg</strong>. It is held stationary underwater on a rope attached to a boat. Find the tension in the rope.</p>
+      <button class="reveal-btn" onclick="revealAnswer('pq5')">Show worked answer ▾</button>
+      <div class="pq-answer" id="pq5-answer">
+        <div class="answer-steps">
+          <div class="ans-step">
+            <span class="ans-label">Step 1 — Draw a force diagram (three forces on anchor)</span>
+            <div class="ans-math">Weight W ↓ &nbsp;&nbsp; Upthrust U ↑ &nbsp;&nbsp; Tension T ↑</div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 2 — Calculate weight</span>
+            <div class="ans-math">W = 31.2 × 10 = <strong>312 N</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 3 — Calculate upthrust</span>
+            <div class="ans-math">U = 1000 × 10 × 0.004 = <strong>40 N</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 4 — Equilibrium: T + U = W</span>
+            <div class="ans-math">T = W − U = 312 − 40</div>
+          </div>
+          <div class="ans-step ans-final">
+            <span class="ans-label">Answer</span>
+            <div class="ans-math"><strong>T = 272 N</strong></div>
+          </div>
+        </div>
+        <p class="ans-note">Objects feel "lighter" underwater — the upthrust partially supports the weight, so the rope only needs to provide the difference. This is why lifting things in water feels easier!</p>
+      </div>
+    </div>
+
+    <!-- ── Q6 ── -->
+    <div class="pq-card" id="pq6">
+      <div class="pq-num">Question 6</div>
+      <div class="pq-tag pq-tag-ext">Extension</div>
+      <p class="pq-text">A research submersible has a total volume of <strong>8 m³</strong> and a mass of <strong>7200 kg</strong> when empty. To dive, it floods tanks with seawater (density <strong>1025 kg/m³</strong>). What volume of seawater must it take on to become neutrally buoyant (upthrust = weight)?</p>
+      <button class="reveal-btn" onclick="revealAnswer('pq6')">Show worked answer ▾</button>
+      <div class="pq-answer" id="pq6-answer">
+        <div class="answer-steps">
+          <div class="ans-step">
+            <span class="ans-label">Step 1 — Upthrust when fully submerged (fixed by total volume)</span>
+            <div class="ans-math">U = ρ<sub>sea</sub> · g · V<sub>total</sub> = 1025 × 10 × 8 = <strong>82 000 N</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 2 — Total weight must equal upthrust</span>
+            <div class="ans-math">W<sub>total</sub> = 82 000 N<br>
+            m<sub>total</sub> = 82 000 / 10 = <strong>8200 kg</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 3 — Extra mass needed (from seawater)</span>
+            <div class="ans-math">m<sub>water needed</sub> = 8200 − 7200 = <strong>1000 kg</strong></div>
+          </div>
+          <div class="ans-step">
+            <span class="ans-label">Step 4 — Volume of seawater to flood</span>
+            <div class="ans-math">V = m / ρ = 1000 / 1025 ≈ <strong>0.976 m³</strong></div>
+          </div>
+          <div class="ans-step ans-final">
+            <span class="ans-label">Answer</span>
+            <div class="ans-math"><strong>≈ 0.98 m³ of seawater</strong> must flood the ballast tanks.</div>
+          </div>
+        </div>
+        <p class="ans-note">Real submarines use exactly this principle — ballast tanks are flooded to dive and blown out with compressed air to surface. Neutral buoyancy means the sub hovers at constant depth with no thrust needed.</p>
+      </div>
+    </div>
+
+    <div class="practice-complete">
+      <div style="font-size:1.8rem; margin-bottom:0.5rem;">⚓</div>
+      <p><strong>Well done!</strong> You've worked through the full derivation of Archimedes' Principle from first principles and applied it across a range of contexts.</p>
+    </div>
+
+  </div><!-- end practice-section -->
+
 </div>
+
+<style>
+  /* ── Practice section styles ── */
+  .practice-header {
+    text-align: center;
+    padding: 2.5rem 0 1.5rem;
+    border-top: 3px double var(--rule);
+    margin-top: 0.5rem;
+  }
+  .practice-header-icon { font-size: 2rem; margin-bottom: 0.4rem; }
+  .practice-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--water-dark);
+  }
+  .practice-subtitle { font-style: italic; color: #666; margin-top: 0.3rem; font-size: 0.93rem; }
+
+  .pq-reference {
+    background: #eef5fb;
+    border-left: 4px solid var(--water);
+    padding: 0.85rem 1.2rem;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 2rem;
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+
+  .pq-card {
+    background: var(--step-bg);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .pq-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: white;
+    background: var(--water-dark);
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.6rem;
+  }
+
+  .pq-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 20px;
+    margin-left: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    vertical-align: middle;
+    margin-bottom: 0.6rem;
+  }
+  .pq-tag-num    { background: #e3f2fd; color: #0d47a1; }
+  .pq-tag-conc   { background: #fff3e0; color: #e65100; }
+  .pq-tag-float  { background: #e8f5e9; color: #1b5e20; }
+  .pq-tag-ext    { background: #f3e5f5; color: #4a148c; }
+
+  .pq-text {
+    font-size: 0.97rem;
+    margin: 0.4rem 0 1rem;
+    line-height: 1.65;
+  }
+
+  .reveal-btn {
+    background: none;
+    border: 1.5px solid var(--water-dark);
+    color: var(--water-dark);
+    border-radius: 6px;
+    padding: 0.45rem 1rem;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .reveal-btn:hover { background: var(--water-dark); color: white; }
+  .reveal-btn.open { background: var(--water-dark); color: white; }
+
+  .pq-answer {
+    display: none;
+    margin-top: 1.1rem;
+    animation: fadeUp 0.3s ease both;
+  }
+  .pq-answer.visible { display: block; }
+
+  .answer-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .ans-step {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    padding: 0.65rem 1rem;
+  }
+  .ans-step.ans-final {
+    border-color: var(--correct-border);
+    background: var(--correct-bg);
+  }
+
+  .ans-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #888;
+    margin-bottom: 0.25rem;
+  }
+  .ans-final .ans-label { color: var(--correct); }
+
+  .ans-math {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.93rem;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .ans-final .ans-math { color: var(--correct); }
+
+  .ans-note {
+    background: #fff8e1;
+    border-left: 3px solid var(--gold);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 5px 5px 0;
+    font-size: 0.88rem;
+    color: #5c4000;
+    margin: 0;
+  }
+
+  .practice-complete {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 1rem;
+    border-top: 3px double var(--rule);
+    color: #444;
+    font-size: 0.95rem;
+  }
+</style>
 
 <script>
   const TOTAL_STEPS = 4;
@@ -713,29 +1136,31 @@
     const feedback = document.getElementById(`q${stepNum}-feedback`);
     const continueBtn = document.getElementById(`q${stepNum}-continue`);
     const letters = ['A','B','C','D'];
-
-    // Disable all options
-    options.forEach(btn => btn.disabled = true);
-
-    // Style the chosen button
-    const chosenBtn = options[letters.indexOf(choice)];
     const fb = q.feedbacks[choice];
+    const chosenBtn = options[letters.indexOf(choice)];
+
+    // Clear any previous state from all buttons
+    options.forEach(btn => {
+      btn.classList.remove('correct', 'wrong', 'revealed-correct');
+      btn.disabled = false;
+    });
 
     if (fb.ok) {
+      // Correct — lock all buttons and show continue
+      options.forEach(btn => btn.disabled = true);
       chosenBtn.classList.add('correct');
       feedback.className = 'feedback correct-fb';
       feedback.innerHTML = `<strong>✓ Correct!</strong> ${fb.msg}`;
+      continueBtn.classList.add('visible');
+      updateProgress(stepNum);
     } else {
+      // Wrong — mark this button red, leave others clickable, no continue
       chosenBtn.classList.add('wrong');
+      chosenBtn.disabled = true; // can't re-pick the same wrong answer
       feedback.className = 'feedback wrong-fb';
-      feedback.innerHTML = `<strong>✗ Not quite.</strong> ${fb.msg}`;
-      // Reveal the correct answer
-      const correctBtn = options[letters.indexOf(q.correct)];
-      correctBtn.classList.add('revealed-correct');
+      feedback.innerHTML = `<strong>✗ Not quite.</strong> ${fb.msg} <em>Try again.</em>`;
+      continueBtn.classList.remove('visible');
     }
-
-    continueBtn.classList.add('visible');
-    updateProgress(stepNum);
   }
 
   function unlockStep(stepNum) {
@@ -775,6 +1200,25 @@
     if (stepAnswered < TOTAL_STEPS) {
       document.getElementById('progressLabel').textContent = `Step ${stepAnswered} of ${TOTAL_STEPS} answered`;
     }
+  }
+
+  function showPractice() {
+    const section = document.getElementById('practice-section');
+    section.style.display = 'block';
+    section.style.animation = 'fadeUp 0.5s ease both';
+    document.getElementById('progressLabel').textContent = 'Practice Questions';
+    setTimeout(() => {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+
+  function revealAnswer(id) {
+    const answer = document.getElementById(id + '-answer');
+    const btn = document.querySelector(`#${id} .reveal-btn`);
+    const isOpen = answer.classList.contains('visible');
+    answer.classList.toggle('visible', !isOpen);
+    btn.classList.toggle('open', !isOpen);
+    btn.textContent = isOpen ? 'Show worked answer ▾' : 'Hide answer ▴';
   }
 </script>
 </body>
